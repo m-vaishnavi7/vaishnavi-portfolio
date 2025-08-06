@@ -5,12 +5,13 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+const allowedOrigin = process.env.ALLOWED_ORIGIN || '*';
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: allowedOrigin,
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type']
 }));
